@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <!-- 主渐变 - 深紫到靛蓝 -->
+    <linearGradient id="mainGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#8B5CF6"/>
+      <stop offset="50%" style="stop-color:#6366F1"/>
+      <stop offset="100%" style="stop-color:#4F46E5"/>
+    </linearGradient>
+    
+    <!-- 内圈渐变 -->
+    <linearGradient id="innerGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#A78BFA"/>
+      <stop offset="100%" style="stop-color:#818CF8"/>
+    </linearGradient>
+    
+    <!-- 声波渐变 -->
+    <linearGradient id="waveGradient" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" style="stop-color:#C4B5FD"/>
+      <stop offset="50%" style="stop-color:#E0E7FF"/>
+      <stop offset="100%" style="stop-color:#C4B5FD"/>
+    </linearGradient>
+    
+    <!-- 高光效果 -->
+    <radialGradient id="highlight" cx="30%" cy="30%" r="50%">
+      <stop offset="0%" style="stop-color:rgba(255,255,255,0.4)"/>
+      <stop offset="100%" style="stop-color:rgba(255,255,255,0)"/>
+    </radialGradient>
+    
+    <!-- 阴影滤镜 -->
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="4" stdDeviation="12" flood-color="#4F46E5" flood-opacity="0.3"/>
+    </filter>
+    
+    <!-- 内发光 -->
+    <filter id="innerGlow">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="8" result="blur"/>
+      <feOffset in="blur" dx="0" dy="0" result="offsetBlur"/>
+      <feFlood flood-color="#A78BFA" flood-opacity="0.6"/>
+      <feComposite in2="offsetBlur" operator="in"/>
+      <feMerge>
+        <feMergeNode/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  
+  <!-- 背景圆 - 主体 -->
+  <circle cx="256" cy="256" r="220" fill="url(#mainGradient)" filter="url(#shadow)"/>
+  
+  <!-- 内圈装饰 -->
+  <circle cx="256" cy="256" r="180" fill="none" stroke="url(#innerGradient)" stroke-width="2" opacity="0.5"/>
+  
+  <!-- 高光层 -->
+  <circle cx="256" cy="256" r="220" fill="url(#highlight)"/>
+  
+  <!-- 声波图标 - 中心麦克风/声波组合 -->
+  <g transform="translate(256, 256)">
+    <!-- 外层声波弧线 -->
+    <path d="M -80 -60 Q -100 0 -80 60" fill="none" stroke="url(#waveGradient)" stroke-width="12" stroke-linecap="round" opacity="0.7"/>
+    <path d="M 80 -60 Q 100 0 80 60" fill="none" stroke="url(#waveGradient)" stroke-width="12" stroke-linecap="round" opacity="0.7"/>
+    
+    <!-- 中层声波弧线 -->
+    <path d="M -55 -45 Q -70 0 -55 45" fill="none" stroke="url(#waveGradient)" stroke-width="10" stroke-linecap="round" opacity="0.85"/>
+    <path d="M 55 -45 Q 70 0 55 45" fill="none" stroke="url(#waveGradient)" stroke-width="10" stroke-linecap="round" opacity="0.85"/>
+    
+    <!-- 内层声波弧线 -->
+    <path d="M -32 -28 Q -42 0 -32 28" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"/>
+    <path d="M 32 -28 Q 42 0 32 28" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"/>
+    
+    <!-- 中心圆点 - 代表声音核心 -->
+    <circle cx="0" cy="0" r="18" fill="#FFFFFF" filter="url(#innerGlow)"/>
+    <circle cx="0" cy="0" r="10" fill="url(#mainGradient)"/>
+  </g>
+  
+  <!-- 底部装饰线 -->
+  <path d="M 180 340 L 256 380 L 332 340" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
+</svg>
+

@@ -1,0 +1,320 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============ CSS Variables ============ */
+@layer base {
+  :root {
+    /* 基础色板 - 深色科技主题 */
+    --background: 222 47% 6%;
+    --foreground: 210 40% 98%;
+
+    --card: 222 47% 8%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222 47% 8%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 250 91% 67%;
+    --primary-foreground: 210 40% 98%;
+
+    --secondary: 217 33% 17%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217 33% 17%;
+    --muted-foreground: 215 20% 65%;
+
+    --accent: 217 33% 17%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217 33% 17%;
+    --input: 217 33% 17%;
+    --ring: 250 91% 67%;
+
+    --radius: 0.75rem;
+
+    /* Liquid Glass 特效色彩 */
+    --liquid-core: 250 91% 67%;
+    --liquid-glow: 270 95% 75%;
+    --liquid-pulse: 200 100% 60%;
+  }
+
+  .light {
+    --background: 0 0% 100%;
+    --foreground: 222 47% 11%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+
+    --primary: 250 91% 60%;
+    --primary-foreground: 210 40% 98%;
+
+    --secondary: 220 14% 96%;
+    --secondary-foreground: 222 47% 11%;
+
+    --muted: 220 14% 96%;
+    --muted-foreground: 220 9% 46%;
+
+    --accent: 220 14% 96%;
+    --accent-foreground: 222 47% 11%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 250 91% 60%;
+
+    /* Light mode liquid colors */
+    --liquid-core: 250 91% 60%;
+    --liquid-glow: 270 95% 65%;
+    --liquid-pulse: 200 100% 50%;
+  }
+}
+
+/* ============ Base Styles ============ */
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* 隐藏滚动条但保持可滚动 */
+  .scrollbar-hidden {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hidden::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* 自定义滚动条 */
+  .scrollbar-styled {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--muted)) transparent;
+  }
+
+  .scrollbar-styled::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .scrollbar-styled::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .scrollbar-styled::-webkit-scrollbar-thumb {
+    background-color: hsl(var(--muted));
+    border-radius: 3px;
+  }
+
+  .scrollbar-styled::-webkit-scrollbar-thumb:hover {
+    background-color: hsl(var(--muted-foreground));
+  }
+}
+
+/* ============ Liquid Glass Effects ============ */
+@layer components {
+  /* 液态玻璃基础效果 */
+  .glass {
+    @apply bg-white/5 backdrop-blur-xl;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 
+      0 8px 32px rgba(0, 0, 0, 0.3),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+  }
+
+  .glass-strong {
+    @apply bg-white/10 backdrop-blur-2xl;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 
+      0 16px 48px rgba(0, 0, 0, 0.4),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  }
+
+  /* 液态核心 */
+  .liquid-core {
+    background: radial-gradient(
+      ellipse at center,
+      hsl(var(--liquid-core) / 0.8) 0%,
+      hsl(var(--liquid-glow) / 0.5) 40%,
+      hsl(var(--liquid-pulse) / 0.2) 70%,
+      transparent 100%
+    );
+    filter: blur(2px);
+  }
+
+  .liquid-core-glow {
+    box-shadow: 
+      0 0 30px hsl(var(--liquid-core) / 0.5),
+      0 0 60px hsl(var(--liquid-glow) / 0.3),
+      0 0 100px hsl(var(--liquid-pulse) / 0.2);
+  }
+
+  /* 波纹效果 */
+  .ripple {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .ripple::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, hsl(var(--liquid-glow) / 0.3) 0%, transparent 70%);
+    transform: translate(-50%, -50%) scale(0);
+    animation: ripple-expand 1s ease-out forwards;
+  }
+
+  @keyframes ripple-expand {
+    to {
+      transform: translate(-50%, -50%) scale(2);
+      opacity: 0;
+    }
+  }
+
+  /* 呼吸动效 */
+  .breathing {
+    animation: breathing 3s ease-in-out infinite;
+  }
+
+  @keyframes breathing {
+    0%, 100% {
+      transform: scale(1);
+      opacity: 0.8;
+    }
+    50% {
+      transform: scale(1.05);
+      opacity: 1;
+    }
+  }
+
+  /* 脉冲动效 */
+  .pulse-ring {
+    position: relative;
+  }
+
+  .pulse-ring::before,
+  .pulse-ring::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    border: 2px solid hsl(var(--liquid-core) / 0.5);
+    animation: pulse-ring 2s ease-out infinite;
+  }
+
+  .pulse-ring::after {
+    animation-delay: 1s;
+  }
+
+  @keyframes pulse-ring {
+    0% {
+      transform: scale(1);
+      opacity: 1;
+    }
+    100% {
+      transform: scale(1.5);
+      opacity: 0;
+    }
+  }
+
+  /* 音频波形动画 */
+  .audio-wave {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    height: 24px;
+  }
+
+  .audio-wave span {
+    width: 3px;
+    background: linear-gradient(
+      to top,
+      hsl(var(--liquid-pulse)),
+      hsl(var(--liquid-glow)),
+      hsl(var(--liquid-core))
+    );
+    border-radius: 2px;
+    animation: wave 1s ease-in-out infinite;
+  }
+
+  .audio-wave span:nth-child(1) { animation-delay: 0s; }
+  .audio-wave span:nth-child(2) { animation-delay: 0.1s; }
+  .audio-wave span:nth-child(3) { animation-delay: 0.2s; }
+  .audio-wave span:nth-child(4) { animation-delay: 0.3s; }
+  .audio-wave span:nth-child(5) { animation-delay: 0.4s; }
+
+  @keyframes wave {
+    0%, 100% {
+      height: 8px;
+    }
+    50% {
+      height: 24px;
+    }
+  }
+}
+
+/* ============ Utility Classes ============ */
+@layer utilities {
+  /* 拖拽区域 */
+  .drag-region {
+    -webkit-app-region: drag;
+  }
+
+  .no-drag {
+    -webkit-app-region: no-drag;
+  }
+
+  /* 透明背景窗口 */
+  .window-transparent {
+    background: transparent !important;
+  }
+
+  /* HUD 窗口完全透明 */
+  html, body {
+    background: transparent !important;
+  }
+
+  body.hud-mode {
+    background: transparent !important;
+  }
+
+  /* 文字渐变 */
+  .text-gradient {
+    @apply bg-gradient-to-r from-violet-400 via-purple-400 to-indigo-400 bg-clip-text text-transparent;
+  }
+
+  /* 边框渐变 */
+  .border-gradient {
+    border: 1px solid transparent;
+    background: 
+      linear-gradient(hsl(var(--background)), hsl(var(--background))) padding-box,
+      linear-gradient(135deg, hsl(var(--liquid-core)), hsl(var(--liquid-glow)), hsl(var(--liquid-pulse))) border-box;
+  }
+
+  /* 悬停发光效果 */
+  .hover-glow {
+    @apply transition-all duration-300;
+  }
+
+  .hover-glow:hover {
+    box-shadow: 0 0 20px hsl(var(--liquid-glow) / 0.4);
+  }
+}
+
